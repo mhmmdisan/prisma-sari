@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\TanggalNonaktif; // 🔥 TAMBAHKAN INI
+use App\Models\TanggalNonaktif; 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -15,7 +15,6 @@ class TanggalController extends Controller
      */
     public function index()
     {
-        // 🔥 UBAH dari DB::table() menjadi Eloquent dengan relasi
         $tanggalNonaktif = TanggalNonaktif::with('createdBy') // eager loading relasi
             ->orderBy('tanggal', 'desc')
             ->paginate(15);
@@ -139,7 +138,7 @@ class TanggalController extends Controller
                 $data['keterangan'] = $request->keterangan;
             }
             
-            // 🔥 TAMBAHKAN: jika created_by null, isi dengan admin yang melakukan aksi
+            //  jika created_by null, isi dengan admin yang melakukan aksi
             $data['created_by'] = DB::raw('COALESCE(created_by, ' . auth()->id() . ')');
             
             DB::table('tanggal_nonaktif')

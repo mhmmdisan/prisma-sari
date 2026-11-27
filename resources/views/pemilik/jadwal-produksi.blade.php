@@ -42,7 +42,7 @@
                         style="width: 4px; height: 30px; background: linear-gradient(135deg, #1b5e20, #2e7d32); border-radius: 4px;">
                     </div>
                     <h5 class="fw-bold mb-0" style="color: #1b5e20;">Jadwal Produksi -
-                        {{ \Carbon\Carbon::parse($tanggal)->translatedFormat('l, d F Y') }}</h5>
+                        {{ \Carbon\Carbon::parse($tanggal)->locale('id')->translatedFormat('l, d F Y') }}</h5>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -127,8 +127,9 @@
                             @foreach($items as $j)
                             <tr>
                                 <td><strong
-                                        class="text-success">{{ \Carbon\Carbon::parse($tgl)->translatedFormat('d F Y') }}</strong>
+                                        class="text-success">{{ \Carbon\Carbon::parse($tgl)->locale('id')->translatedFormat('d F Y') }}</strong>
                                 </td>
+                                
                                 <td>
                                     <span class="badge bg-light text-dark py-2 px-3 rounded-pill">
                                         {{ date('H:i', strtotime($j->jam_mulai)) }} WIB
